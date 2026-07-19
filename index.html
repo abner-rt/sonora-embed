@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  iframe { position: absolute; top: 0; left: 0; border: 0; }
+</style>
+</head>
+<body>
+<script>
+  function param(name) {
+    return new URLSearchParams(window.location.search).get(name);
+  }
+  var videoId = param('v');
+  var w = param('w') || window.innerWidth;
+  var h = param('h') || window.innerHeight;
+
+  document.documentElement.style.width = w + 'px';
+  document.documentElement.style.height = h + 'px';
+  document.body.style.width = w + 'px';
+  document.body.style.height = h + 'px';
+
+  var iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) +
+    '?autoplay=1&mute=1&enablejsapi=1&playsinline=1&modestbranding=1&rel=0';
+  iframe.width = w;
+  iframe.height = h;
+  iframe.style.width = w + 'px';
+  iframe.style.height = h + 'px';
+  iframe.allow = 'autoplay; encrypted-media';
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  document.body.appendChild(iframe);
+</script>
+</body>
+</html>
